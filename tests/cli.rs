@@ -86,7 +86,16 @@ fn lists_themes_without_decoration() {
     let output = rustnorris(&["--list-themes"]);
 
     assert!(output.status.success(), "{}", stderr(&output));
-    assert_eq!(stdout(&output), "dev\n");
+    assert_eq!(stdout(&output), "anime\ndev\ngames\nmovies\nmusic\n");
+}
+
+#[test]
+fn every_builtin_theme_is_available_positionally() {
+    for theme in ["anime", "dev", "games", "movies", "music"] {
+        let output = rustnorris(&["--seed", "17", theme]);
+        assert!(output.status.success(), "{theme}: {}", stderr(&output));
+        assert_eq!(stdout(&output).lines().count(), 1, "theme {theme}");
+    }
 }
 
 #[test]

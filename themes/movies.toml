@@ -1,0 +1,66 @@
+name = "movies"
+
+[[recipes]]
+template = "Quand Chuck Norris entre en scène, {scene_twist}."
+[recipes.slots]
+scene_twist = [
+  "le clap se ferme tout seul",
+  "la caméra trouve son meilleur angle",
+  "le décor devient réel",
+]
+
+[[recipes]]
+template = "Chuck Norris peut {movie_impossible}."
+[recipes.slots]
+movie_impossible = [
+  "finir le film avant le premier plan",
+  "faire une cascade au ralenti en temps réel",
+  "doubler sa propre doublure",
+]
+
+[[recipes]]
+template = "Dans un film de Chuck Norris, le générique {credits_twist}."
+[recipes.slots]
+credits_twist = [
+  "remercie le public d'avance",
+  "commence après la scène post-générique",
+  "affiche une seule cascade : la réalité",
+]
+
+[[recipes]]
+template = "Le réalisateur crie {direction}; Chuck Norris {response}."
+[recipes.slots]
+direction = ["action", "coupez", "silence plateau"]
+response = [
+  "monte déjà la scène",
+  "tourne la prise parfaite",
+  "donne le signal au clap",
+]
+
+[[recipes]]
+template = "Quand Chuck Norris voyage dans le temps, {time_twist}."
+[recipes.slots]
+time_twist = [
+  "le scénario évite les paradoxes",
+  "le passé prépare son arrivée",
+  "le futur devient un flashback",
+]
+
+[[recipes]]
+template = "Face à Chuck Norris, {monster} {monster_reaction}."
+[recipes.slots]
+monster = ["le monstre géant", "l'invasion extraterrestre", "le robot indestructible"]
+monster_reaction = [
+  "demande un rôle secondaire",
+  "quitte le champ",
+  "réclame des effets moins spéciaux",
+]
+
+[[recipes]]
+template = "Le film d'action de Chuck Norris {genre_twist}."
+[recipes.slots]
+genre_twist = [
+  "fait exploser le budget sans pyrotechnie",
+  "classe les explosions par ordre alphabétique",
+  "obtient une suite avant sa sortie",
+]

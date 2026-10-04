@@ -8,7 +8,13 @@ use anyhow::{Context, Result, ensure};
 
 use crate::model::Theme;
 
-const BUILTIN_THEMES: &[(&str, &str)] = &[("dev", include_str!("../themes/dev.toml"))];
+const BUILTIN_THEMES: &[(&str, &str)] = &[
+    ("anime", include_str!("../themes/anime.toml")),
+    ("dev", include_str!("../themes/dev.toml")),
+    ("games", include_str!("../themes/games.toml")),
+    ("movies", include_str!("../themes/movies.toml")),
+    ("music", include_str!("../themes/music.toml")),
+];
 
 #[derive(Debug)]
 pub struct ThemeCatalog {
@@ -87,12 +93,14 @@ fn toml_files(directory: &Path) -> Result<Vec<PathBuf>> {
 #[cfg(test)]
 mod tests {
     use std::{
+        collections::HashSet,
         fs,
         path::{Path, PathBuf},
         sync::atomic::{AtomicUsize, Ordering},
     };
 
     use super::ThemeCatalog;
+    use crate::generator::Generator;
 
     static NEXT_DIRECTORY: AtomicUsize = AtomicUsize::new(0);
 
@@ -138,7 +146,35 @@ template = "{joke}"
     fn lists_builtin_names_in_sorted_order() {
         let catalog = ThemeCatalog::load(None).expect("built-ins should load");
 
-        assert_eq!(catalog.names().collect::<Vec<_>>(), ["dev"]);
+        assert_eq!(
+            catalog.names().collect::<Vec<_>>(),
+            ["anime", "dev", "games", "movies", "music"]
+        );
+    }
+
+    #[test]
+    fn every_builtin_theme_generates_varied_resolved_jokes() {
+        let catalog = ThemeCatalog::load(None).expect("built-ins should load");
+
+        for name in catalog.names() {
+            let theme = catalog.get(name).expect("listed theme should exist");
+            let mut generator = Generator::seeded(123);
+            let jokes = generator
+                .generate(theme, 50)
+                .expect("built-in theme should generate");
+
+            assert_eq!(jokes.len(), 50, "theme {name}");
+            assert!(
+                jokes
+                    .iter()
+                    .all(|joke| !joke.is_empty() && !joke.contains(['{', '}'])),
+                "theme {name} left an invalid joke"
+            );
+            assert!(
+                jokes.iter().collect::<HashSet<_>>().len() >= 2,
+                "theme {name} did not vary"
+            );
+        }
     }
 
     #[test]
@@ -150,7 +186,10 @@ template = "{joke}"
         let catalog =
             ThemeCatalog::load(Some(directory.path())).expect("external themes should load");
 
-        assert_eq!(catalog.names().collect::<Vec<_>>(), ["dev", "extra"]);
+        assert_eq!(
+            catalog.names().collect::<Vec<_>>(),
+            ["anime", "dev", "extra", "games", "movies", "music"]
+        );
         assert_eq!(
             catalog.get("dev").expect("dev should exist").recipes[0].template,
             "dev remplacé"

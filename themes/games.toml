@@ -1,0 +1,59 @@
+name = "games"
+
+[[recipes]]
+template = "Chuck Norris peut {impossible}."
+[recipes.slots]
+impossible = [
+  "terminer Dark Souls avant de créer son personnage",
+  "gagner un battle royale hors de la zone",
+  "finir un tutoriel sans débloquer le mode facile",
+]
+
+[[recipes]]
+template = "Quand Chuck Norris affronte {boss}, {reaction}."
+[recipes.slots]
+boss = ["le boss final", "un dragon ancien", "le gardien du niveau"]
+reaction = [
+  "sa barre de vie se met en pause",
+  "le jeu sauvegarde le boss",
+  "la musique passe au générique",
+]
+
+[[recipes]]
+template = "Chuck Norris bat {opponent} pendant {moment}."
+[recipes.slots]
+opponent = ["un speedrunner", "le champion du serveur", "l'IA en difficulté maximale"]
+moment = ["l'écran de chargement", "la mise à jour", "la création du lobby"]
+
+[[recipes]]
+template = "Le checkpoint de Chuck Norris {checkpoint_twist}."
+[recipes.slots]
+checkpoint_twist = [
+  "sauvegarde le niveau suivant",
+  "ressuscite les vies supplémentaires",
+  "demande au joueur s'il veut continuer",
+]
+
+[[recipes]]
+template = "Dans la partie de Chuck Norris, le RNG {rng_twist}."
+[recipes.slots]
+rng_twist = [
+  "annonce ses résultats à l'avance",
+  "relance les dés jusqu'à être honnête",
+  "abandonne le hasard",
+]
+
+[[recipes]]
+template = "Chuck Norris fait un speedrun de {level} en {duration}."
+[recipes.slots]
+level = ["la carte ouverte", "un donjon infini", "l'écran titre"]
+duration = ["temps négatif", "zéro frame", "un seul input"]
+
+[[recipes]]
+template = "Quand Chuck Norris saute, {physics_twist}."
+[recipes.slots]
+physics_twist = [
+  "la gravité rate son QTE",
+  "le moteur physique active le noclip",
+  "la hitbox se décale par prudence",
+]

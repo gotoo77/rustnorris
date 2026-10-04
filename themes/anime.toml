@@ -1,0 +1,63 @@
+name = "anime"
+
+[[recipes]]
+template = "Chuck Norris bat {opponent} pendant {moment}."
+[recipes.slots]
+opponent = ["un Saiyan", "un ninja légendaire", "un pilote de mecha"]
+moment = ["l'écran de chargement", "le générique", "le résumé de l'épisode"]
+
+[[recipes]]
+template = "Quand Chuck Norris révèle sa puissance, {power_twist}."
+[recipes.slots]
+power_twist = [
+  "le compteur demande une unité plus grande",
+  "le tournoi change de planète",
+  "l'aura cherche de l'ombre",
+]
+
+[[recipes]]
+template = "La transformation de Chuck Norris {transformation_twist}."
+[recipes.slots]
+transformation_twist = [
+  "termine avant le flashback",
+  "transforme aussi l'adversaire en figurant",
+  "économise une saison entière",
+]
+
+[[recipes]]
+template = "Chuck Norris s'entraîne dans {place}; {training_twist}."
+[recipes.slots]
+place = ["une salle hors du temps", "la montagne interdite", "un dojo vide"]
+training_twist = [
+  "le temps demande une pause",
+  "la montagne gagne un niveau",
+  "le maître prend des notes",
+]
+
+[[recipes]]
+template = "Face à Chuck Norris, {villain} {villain_reaction}."
+[recipes.slots]
+villain = ["le rival masqué", "le démon millénaire", "l'empereur galactique"]
+villain_reaction = [
+  "révèle son plan de retraite",
+  "saute directement à l'arc de rédemption",
+  "demande un épisode hors-série",
+]
+
+[[recipes]]
+template = "Dans le manga de Chuck Norris, {panel_twist}."
+[recipes.slots]
+panel_twist = [
+  "les cases tournent la page",
+  "le cliffhanger tombe de la falaise",
+  "les lignes de vitesse restent immobiles",
+]
+
+[[recipes]]
+template = "L'attaque spéciale de Chuck Norris {attack_twist}."
+[recipes.slots]
+attack_twist = [
+  "touche avant d'être nommée",
+  "raccourcit son propre épisode",
+  "laisse les effets spéciaux sans voix",
+]

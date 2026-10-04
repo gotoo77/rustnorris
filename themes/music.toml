@@ -1,0 +1,61 @@
+name = "music"
+
+[[recipes]]
+template = "Le métronome {tempo_twist} Chuck Norris."
+[recipes.slots]
+tempo_twist = ["se cale sur", "demande le tempo à", "ralentit pour suivre"]
+
+[[recipes]]
+template = "Quand Chuck Norris joue {instrument}, {reaction}."
+[recipes.slots]
+instrument = ["de la guitare", "du piano", "de la batterie"]
+reaction = [
+  "les fausses notes changent de gamme",
+  "le silence demande un rappel",
+  "l'accordage devient une constante",
+]
+
+[[recipes]]
+template = "Chuck Norris peut {music_impossible}."
+[recipes.slots]
+music_impossible = [
+  "faire un solo avant la première mesure",
+  "accorder un orchestre avec une seule note",
+  "mettre un silence en sourdine",
+]
+
+[[recipes]]
+template = "L'accord de Chuck Norris {chord_twist}."
+[recipes.slots]
+chord_twist = [
+  "résout toutes les dissonances",
+  "contient une octave de plus que la gamme",
+  "fait moduler la tonalité",
+]
+
+[[recipes]]
+template = "Au mixage, Chuck Norris {mix_action}."
+[recipes.slots]
+mix_action = [
+  "compresse le compresseur",
+  "panoramique le centre",
+  "masterise la piste témoin",
+]
+
+[[recipes]]
+template = "Quand Chuck Norris dirige l'orchestre, {orchestra_twist}."
+[recipes.slots]
+orchestra_twist = [
+  "le chef suit sa baguette",
+  "les cordes jouent sans tension",
+  "le dernier mouvement arrive en premier",
+]
+
+[[recipes]]
+template = "La partition de Chuck Norris {score_twist}."
+[recipes.slots]
+score_twist = [
+  "se lit à l'oreille",
+  "tourne ses propres pages",
+  "improvise le compositeur",
+]
