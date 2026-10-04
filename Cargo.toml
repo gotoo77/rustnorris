@@ -11,3 +11,11 @@ clap = { version = "4", features = ["derive"] }
 rand = "0.9"
 serde = { version = "1", features = ["derive"] }
 toml = "0.9"
+
+[[bin]]
+name = "rustnorris"
+path = "src/main.rs"
+
+[[bin]]
+name = "cnj"
+path = "src/bin/cnj.rs"

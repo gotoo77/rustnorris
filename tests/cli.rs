@@ -1,0 +1,163 @@
+use std::{
+    fs,
+    path::PathBuf,
+    process::{Command, Output},
+    sync::atomic::{AtomicUsize, Ordering},
+};
+
+static NEXT_DIRECTORY: AtomicUsize = AtomicUsize::new(0);
+
+fn run(binary: &str, args: &[&str]) -> Output {
+    Command::new(binary)
+        .args(args)
+        .output()
+        .expect("binary should run")
+}
+
+fn stdout(output: &Output) -> &str {
+    std::str::from_utf8(&output.stdout).expect("stdout should be UTF-8")
+}
+
+fn stderr(output: &Output) -> &str {
+    std::str::from_utf8(&output.stderr).expect("stderr should be UTF-8")
+}
+
+fn rustnorris(args: &[&str]) -> Output {
+    run(env!("CARGO_BIN_EXE_rustnorris"), args)
+}
+
+struct TestDirectory(PathBuf);
+
+impl TestDirectory {
+    fn new() -> Self {
+        let id = NEXT_DIRECTORY.fetch_add(1, Ordering::Relaxed);
+        let path =
+            std::env::temp_dir().join(format!("rustnorris-cli-test-{}-{id}", std::process::id()));
+        fs::create_dir(&path).expect("test directory should be created");
+        Self(path)
+    }
+}
+
+impl Drop for TestDirectory {
+    fn drop(&mut self) {
+        fs::remove_dir_all(&self.0).expect("test directory should be removed");
+    }
+}
+
+#[test]
+fn default_prints_one_minimal_joke() {
+    let output = rustnorris(&[]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    let lines = stdout(&output).lines().collect::<Vec<_>>();
+    assert_eq!(lines.len(), 1);
+    assert!(!lines[0].is_empty());
+    assert!(output.stderr.is_empty());
+}
+
+#[test]
+fn positional_theme_and_count_print_requested_jokes() {
+    let output = rustnorris(&["dev", "5"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output).lines().count(), 5);
+}
+
+#[test]
+fn theme_flag_selects_theme() {
+    let output = rustnorris(&["--theme", "dev"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output).lines().count(), 1);
+}
+
+#[test]
+fn fixed_seed_is_reproducible() {
+    let first = rustnorris(&["--seed", "42", "dev", "12"]);
+    let second = rustnorris(&["--seed", "42", "dev", "12"]);
+
+    assert!(first.status.success(), "{}", stderr(&first));
+    assert!(second.status.success(), "{}", stderr(&second));
+    assert_eq!(first.stdout, second.stdout);
+}
+
+#[test]
+fn lists_themes_without_decoration() {
+    let output = rustnorris(&["--list-themes"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output), "dev\n");
+}
+
+#[test]
+fn rejects_unknown_theme() {
+    let output = rustnorris(&["unknown"]);
+
+    assert!(!output.status.success());
+    assert!(stderr(&output).contains("unknown theme 'unknown'"));
+}
+
+#[test]
+fn rejects_conflicting_theme_forms() {
+    let output = rustnorris(&["--theme", "dev", "games"]);
+
+    assert!(!output.status.success());
+    assert!(stderr(&output).contains("cannot be used with"));
+}
+
+#[test]
+fn rejects_counts_outside_one_to_one_hundred() {
+    for count in ["0", "101"] {
+        let output = rustnorris(&["dev", count]);
+        assert!(!output.status.success(), "count {count} was accepted");
+        assert!(stderr(&output).contains("1..=100"), "{}", stderr(&output));
+    }
+}
+
+#[test]
+fn preserves_utf8_on_stdout() {
+    let directory = TestDirectory::new();
+    fs::write(
+        directory.0.join("accent.toml"),
+        r#"
+name = "accent"
+[[recipes]]
+template = "Chuck Norris débogue même les caractères accentués."
+"#,
+    )
+    .expect("fixture should be written");
+
+    let output = Command::new(env!("CARGO_BIN_EXE_rustnorris"))
+        .args(["accent"])
+        .env("RUSTNORRIS_THEMES_DIR", &directory.0)
+        .output()
+        .expect("binary should run");
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(
+        stdout(&output),
+        "Chuck Norris débogue même les caractères accentués.\n"
+    );
+}
+
+#[test]
+fn reports_malformed_configured_theme() {
+    let directory = TestDirectory::new();
+    fs::write(directory.0.join("broken.toml"), "not valid = [").expect("fixture should be written");
+
+    let output = Command::new(env!("CARGO_BIN_EXE_rustnorris"))
+        .env("RUSTNORRIS_THEMES_DIR", &directory.0)
+        .output()
+        .expect("binary should run");
+
+    assert!(!output.status.success());
+    assert!(stderr(&output).contains("broken.toml"));
+}
+
+#[test]
+fn cnj_alias_uses_the_same_cli() {
+    let output = run(env!("CARGO_BIN_EXE_cnj"), &["--seed", "9", "dev"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output).lines().count(), 1);
+}
