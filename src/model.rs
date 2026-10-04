@@ -42,7 +42,10 @@ impl Theme {
 
 impl Recipe {
     pub fn placeholders(&self) -> Result<BTreeSet<String>> {
-        ensure!(!self.template.trim().is_empty(), "template must not be empty");
+        ensure!(
+            !self.template.trim().is_empty(),
+            "template must not be empty"
+        );
 
         let mut placeholders = BTreeSet::new();
         let mut remaining = self.template.as_str();
@@ -74,18 +77,18 @@ impl Recipe {
         let placeholders = self.placeholders()?;
         let slot_names = self.slots.keys().cloned().collect::<BTreeSet<_>>();
 
-        for missing in placeholders.difference(&slot_names) {
+        if let Some(missing) = placeholders.difference(&slot_names).next() {
             bail!("template placeholder '{missing}' has no slot");
         }
-        for extra in slot_names.difference(&placeholders) {
+        if let Some(extra) = slot_names.difference(&placeholders).next() {
             bail!("slot '{extra}' is not used by the template");
         }
         for (name, values) in &self.slots {
             ensure!(!values.is_empty(), "slot '{name}' must not be empty");
             ensure!(
-                values.iter().all(|value| {
-                    !value.trim().is_empty() && !value.contains(['{', '}'])
-                }),
+                values
+                    .iter()
+                    .all(|value| { !value.trim().is_empty() && !value.contains(['{', '}']) }),
                 "slot '{name}' contains an empty value or brace"
             );
         }
@@ -130,7 +133,10 @@ reaction = ["le compilateur s'excuse"]
         let theme = Theme::parse(VALID_THEME).expect("valid theme should parse");
 
         assert_eq!(theme.recipes[0].slots["action"], ["débogue"]);
-        assert_eq!(theme.recipes[0].slots["reaction"], ["le compilateur s'excuse"]);
+        assert_eq!(
+            theme.recipes[0].slots["reaction"],
+            ["le compilateur s'excuse"]
+        );
     }
 
     #[test]
@@ -193,10 +199,7 @@ action = ["compile {vite}"]
 
         for (case, source, expected) in invalid_themes {
             let error = Theme::parse(source).expect_err(case);
-            assert!(
-                format!("{error:#}").contains(expected),
-                "{case}: {error:#}"
-            );
+            assert!(format!("{error:#}").contains(expected), "{case}: {error:#}");
         }
     }
 
