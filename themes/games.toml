@@ -44,9 +44,9 @@ rng_twist = [
 ]
 
 [[recipes]]
-template = "Chuck Norris fait un speedrun de {level} en {duration}."
+template = "Chuck Norris fait un speedrun {level} en {duration}."
 [recipes.slots]
-level = ["la carte ouverte", "un donjon infini", "l'écran titre"]
+level = ["de la carte ouverte", "d'un donjon infini", "de l'écran titre"]
 duration = ["temps négatif", "zéro frame", "un seul input"]
 
 [[recipes]]

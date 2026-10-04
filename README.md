@@ -18,6 +18,8 @@ rustnorris                    # thème aléatoire
 rustnorris dev                # thème précis
 rustnorris dev 5              # cinq blagues
 rustnorris --theme games      # syntaxe alternative
+rustnorris -t dev -n 5        # options courtes
+rustnorris --count 5          # cinq blagues, thème aléatoire
 rustnorris --seed 42 dev      # résultat reproductible
 rustnorris --list-themes      # thèmes disponibles
 cnj music                     # alias court

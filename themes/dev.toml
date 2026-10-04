@@ -27,7 +27,7 @@ tool = ["Git", "Le rebase", "La branche principale"]
 request = [
   "comment résoudre ses merge conflicts",
   "la permission de réécrire l'historique",
-  "avant de faire un force push",
+  "d'attendre avant de faire un force push",
 ]
 
 [[recipes]]

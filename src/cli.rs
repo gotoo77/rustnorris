@@ -18,18 +18,28 @@ pub struct Cli {
     #[arg(long)]
     seed: Option<u64>,
 
-    #[arg(long = "theme", value_name = "THEME", conflicts_with = "theme")]
+    #[arg(
+        short = 't',
+        long = "theme",
+        value_name = "THEME",
+        conflicts_with = "theme"
+    )]
     theme_option: Option<String>,
 
     #[arg(value_name = "THEME")]
     theme: Option<String>,
 
+    #[arg(value_name = "COUNT", value_parser = parse_count)]
+    count: Option<usize>,
+
     #[arg(
+        short = 'n',
+        long = "count",
         value_name = "COUNT",
-        default_value_t = 1,
-        value_parser = parse_count
+        value_parser = parse_count,
+        conflicts_with = "count"
     )]
-    count: usize,
+    count_option: Option<usize>,
 }
 
 fn parse_count(value: &str) -> Result<usize, String> {
@@ -71,7 +81,8 @@ pub fn run() -> Result<()> {
         bail!("unknown theme '{theme_name}'");
     };
 
-    for joke in generator.generate(theme, cli.count)? {
+    let count = cli.count_option.or(cli.count).unwrap_or(1);
+    for joke in generator.generate(theme, count)? {
         writeln!(output, "{joke}")?;
     }
     Ok(())

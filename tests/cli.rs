@@ -72,6 +72,30 @@ fn theme_flag_selects_theme() {
 }
 
 #[test]
+fn long_theme_and_count_flags_print_requested_jokes() {
+    let output = rustnorris(&["--theme", "dev", "--count", "5"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output).lines().count(), 5);
+}
+
+#[test]
+fn short_theme_and_count_flags_print_requested_jokes() {
+    let output = rustnorris(&["-t", "dev", "-n", "5"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output).lines().count(), 5);
+}
+
+#[test]
+fn count_flag_without_theme_uses_a_random_theme() {
+    let output = rustnorris(&["--count", "5"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert_eq!(stdout(&output).lines().count(), 5);
+}
+
+#[test]
 fn fixed_seed_is_reproducible() {
     let first = rustnorris(&["--seed", "42", "dev", "12"]);
     let second = rustnorris(&["--seed", "42", "dev", "12"]);
@@ -115,12 +139,57 @@ fn rejects_conflicting_theme_forms() {
 }
 
 #[test]
+fn rejects_conflicting_count_forms() {
+    let output = rustnorris(&["dev", "5", "--count", "3"]);
+
+    assert!(!output.status.success());
+    assert!(stderr(&output).contains("cannot be used with"));
+}
+
+#[test]
+fn rejects_repeated_count_flag() {
+    let output = rustnorris(&["--count", "5", "--count", "3"]);
+
+    assert!(!output.status.success());
+    assert!(stderr(&output).contains("cannot be used multiple times"));
+}
+
+#[test]
 fn rejects_counts_outside_one_to_one_hundred() {
-    for count in ["0", "101"] {
-        let output = rustnorris(&["dev", count]);
-        assert!(!output.status.success(), "count {count} was accepted");
+    for args in [
+        ["dev", "0", ""],
+        ["dev", "101", ""],
+        ["--count", "0", ""],
+        ["-n", "101", ""],
+    ] {
+        let args = args
+            .into_iter()
+            .filter(|arg| !arg.is_empty())
+            .collect::<Vec<_>>();
+        let output = rustnorris(&args);
+        assert!(!output.status.success(), "{args:?} was accepted");
         assert!(stderr(&output).contains("1..=100"), "{}", stderr(&output));
     }
+}
+
+#[test]
+fn games_theme_uses_grammaticalized_speedrun_levels() {
+    let output = rustnorris(&["--seed", "42", "games", "100"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert!(stdout(&output).contains("d'un donjon infini"));
+    assert!(!stdout(&output).contains("de un donjon infini"));
+}
+
+#[test]
+fn dev_theme_uses_a_complete_force_push_request() {
+    let output = rustnorris(&["--seed", "42", "dev", "100"]);
+
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert!(
+        stdout(&output).contains("demande à Chuck Norris d'attendre avant de faire un force push")
+    );
+    assert!(!stdout(&output).contains("demande à Chuck Norris avant de faire un force push"));
 }
 
 #[test]
