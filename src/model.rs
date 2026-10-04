@@ -235,4 +235,24 @@ action = ["compile {vite}"]
         assert!(source.contains("WSL"));
         assert!(source.contains("kernel"));
     }
+
+    #[test]
+    fn anime_training_recipe_keeps_scene_parts_compatible() {
+        let theme = Theme::parse(include_str!("../themes/anime.toml"))
+            .expect("embedded anime theme should be valid");
+        let recipe = theme
+            .recipes
+            .iter()
+            .find(|recipe| recipe.template.contains("s'entraîne"))
+            .expect("anime should have a training recipe");
+
+        assert_eq!(
+            recipe
+                .placeholders()
+                .expect("training template should be valid")
+                .into_iter()
+                .collect::<Vec<_>>(),
+            ["training_scene"]
+        );
+    }
 }

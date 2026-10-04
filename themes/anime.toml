@@ -25,13 +25,12 @@ transformation_twist = [
 ]
 
 [[recipes]]
-template = "Chuck Norris s'entraîne dans {place}; {training_twist}."
+template = "Chuck Norris s'entraîne {training_scene}."
 [recipes.slots]
-place = ["une salle hors du temps", "la montagne interdite", "un dojo vide"]
-training_twist = [
-  "le temps demande une pause",
-  "la montagne gagne un niveau",
-  "le maître prend des notes",
+training_scene = [
+  "dans une salle hors du temps; le temps demande une pause",
+  "sur la montagne interdite; le sommet descend à sa rencontre",
+  "dans un dojo vide; le maître invisible prend des notes",
 ]
 
 [[recipes]]

@@ -94,30 +94,43 @@ impl Generator {
 
     fn find_non_immediate_alternative(&self, theme: &Theme) -> Option<(String, usize)> {
         let previous = self.history.last_joke()?;
-        for (recipe_index, recipe) in theme.recipes.iter().enumerate() {
-            let baseline = render_first_values(recipe);
-            if baseline != previous && !contains_brace(&baseline) {
-                return Some((baseline, recipe_index));
-            }
-            for (changed_name, values) in &recipe.slots {
-                for value in values.iter().skip(1) {
-                    let mut candidate = recipe.template.clone();
-                    for (name, candidates) in &recipe.slots {
-                        let selected = if name == changed_name {
-                            value
-                        } else {
-                            candidates.first()?
-                        };
-                        candidate = candidate.replace(&format!("{{{name}}}"), selected);
-                    }
-                    if candidate != previous && !contains_brace(&candidate) {
-                        return Some((candidate, recipe_index));
-                    }
-                }
+        let previous_recipe = self.history.last_recipe();
+        let other_recipes =
+            (0..theme.recipes.len()).filter(|index| Some(*index) != previous_recipe);
+        let last_recipe = (0..theme.recipes.len()).filter(|index| Some(*index) == previous_recipe);
+
+        for recipe_index in other_recipes.chain(last_recipe) {
+            if let Some(candidate) = alternative_from_recipe(&theme.recipes[recipe_index], previous)
+            {
+                return Some((candidate, recipe_index));
             }
         }
         None
     }
+}
+
+fn alternative_from_recipe(recipe: &Recipe, previous: &str) -> Option<String> {
+    let baseline = render_first_values(recipe);
+    if baseline != previous && !contains_brace(&baseline) {
+        return Some(baseline);
+    }
+    for (changed_name, values) in &recipe.slots {
+        for value in values.iter().skip(1) {
+            let mut candidate = recipe.template.clone();
+            for (name, candidates) in &recipe.slots {
+                let selected = if name == changed_name {
+                    value
+                } else {
+                    candidates.first()?
+                };
+                candidate = candidate.replace(&format!("{{{name}}}"), selected);
+            }
+            if candidate != previous && !contains_brace(&candidate) {
+                return Some(candidate);
+            }
+        }
+    }
+    None
 }
 
 fn render_first_values(recipe: &Recipe) -> String {
@@ -237,5 +250,29 @@ action = ["compile", "débogue"]
                 .iter()
                 .all(|joke| !joke.contains('{') && !joke.contains('}'))
         );
+    }
+
+    #[test]
+    fn fallback_prefers_a_different_recipe() {
+        let theme = Theme::parse(
+            r#"
+name = "test"
+[[recipes]]
+template = "A {value}"
+[recipes.slots]
+value = ["un", "deux"]
+[[recipes]]
+template = "B"
+"#,
+        )
+        .expect("test theme should be valid");
+        let mut generator = Generator::seeded(1);
+        generator.history.record("A un".to_owned(), 0);
+
+        let alternative = generator
+            .find_non_immediate_alternative(&theme)
+            .expect("another recipe should be available");
+
+        assert_eq!(alternative.1, 1);
     }
 }
