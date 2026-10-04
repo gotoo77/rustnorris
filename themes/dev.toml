@@ -1,0 +1,136 @@
+name = "dev"
+
+[[recipes]]
+template = "Chuck Norris peut {impossible}."
+[recipes.slots]
+impossible = [
+  "compiler un kernel sans compilateur",
+  "reproduire un bug non reproductible",
+  "sortir d'une boucle infinie avec continue",
+  "faire du ray tracing en ASCII",
+]
+
+[[recipes]]
+template = "Quand Chuck Norris lance {command}, {reaction}."
+[recipes.slots]
+command = ["cargo check", "cargo clippy", "cargo test"]
+reaction = [
+  "le borrow checker vérifie ses propres erreurs",
+  "le compilateur corrige ses warnings",
+  "les tests écrivent leur propre code",
+]
+
+[[recipes]]
+template = "{tool} demande à Chuck Norris {request}."
+[recipes.slots]
+tool = ["Git", "Le rebase", "La branche principale"]
+request = [
+  "comment résoudre ses merge conflicts",
+  "la permission de réécrire l'historique",
+  "avant de faire un force push",
+]
+
+[[recipes]]
+template = "Chuck Norris peut {linux_action} avant {condition}."
+[recipes.slots]
+linux_action = ["booter WSL", "recompiler le kernel", "monter /dev/null"]
+condition = ["Windows", "le BIOS", "le démarrage de systemd"]
+
+[[recipes]]
+template = "Quand Chuck Norris ouvre {debugger}, {bug_reaction}."
+[recipes.slots]
+debugger = ["GDB", "une trace", "les logs de production"]
+bug_reaction = [
+  "le bug avoue",
+  "la stack trace remonte dans le temps",
+  "le segfault rend la mémoire",
+]
+
+[[recipes]]
+template = "Chuck Norris résout {concurrency_problem} avant {thread_event}."
+[recipes.slots]
+concurrency_problem = ["un deadlock", "une race condition", "la famine d'un mutex"]
+thread_event = [
+  "que les threads démarrent",
+  "le premier context switch",
+  "l'appel à join",
+]
+
+[[recipes]]
+template = "Sur le réseau de Chuck Norris, {network_twist}."
+[recipes.slots]
+network_twist = [
+  "les paquets arrivent avant le SYN",
+  "localhost demande son adresse IP",
+  "la latence affiche un nombre négatif",
+]
+
+[[recipes]]
+template = "Quand Chuck Norris lance un conteneur, {container_twist}."
+[recipes.slots]
+container_twist = [
+  "Docker devient reproductible",
+  "l'image tient dans son hash",
+  "Kubernetes réduit son YAML à une ligne",
+]
+
+[[recipes]]
+template = "La CI de Chuck Norris {ci_action}."
+[recipes.slots]
+ci_action = [
+  "passe avant le commit",
+  "déploie pendant le lint",
+  "annule automatiquement les tests flaky",
+]
+
+[[recipes]]
+template = "Chuck Norris exécute {query}, puis {database_reaction}."
+[recipes.slots]
+query = ["SELECT *", "un rollback", "DROP TABLE bugs"]
+database_reaction = [
+  "la base ajoute l'index toute seule",
+  "la transaction commit par respect",
+  "SQL devient fortement typé",
+]
+
+[[recipes]]
+template = "Chuck Norris optimise {system} jusqu'à {performance_twist}."
+[recipes.slots]
+system = ["la heap", "le cache CPU", "la boucle principale"]
+performance_twist = [
+  "obtenir une complexité O(-1)",
+  "faire patienter le benchmark",
+  "rendre le profiler invisible",
+]
+
+[[recipes]]
+template = "Dans le moteur de jeu de Chuck Norris, {game_dev_twist}."
+[recipes.slots]
+game_dev_twist = [
+  "les collisions évitent le joueur",
+  "les shaders compilent avant leur source",
+  "le framerate mesure le temps réel",
+]
+
+[[recipes]]
+template = "Chuck Norris {compile_action}; {compiler_reaction}."
+[recipes.slots]
+compile_action = [
+  "compile en mode release avec les symboles du futur",
+  "linke une bibliothèque absente",
+  "inline une fonction récursive infinie",
+]
+compiler_reaction = [
+  "LLVM prend des notes",
+  "le linker s'excuse",
+  "l'ABI reste compatible",
+]
+
+[[recipes]]
+template = "Le kernel appelle Chuck Norris quand {kernel_problem}."
+[recipes.slots]
+kernel_problem = [
+  "un module refuse de se charger",
+  "un panic oublie son message",
+  "un syscall dépasse ses privilèges",
+]
