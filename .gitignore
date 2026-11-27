@@ -1,2 +1,5 @@
 /.worktrees/
 /target/
+/docs/superpowers/
+/themes/copains.toml
+/themes/private/

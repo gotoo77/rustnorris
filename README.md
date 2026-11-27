@@ -1,15 +1,51 @@
-# rustnorris
+<p align="center">
+  <img src="assets/RustNorris.png" alt="Logo RustNorris" width="420">
+</p>
 
-Générateur procédural de blagues Chuck Norris : rapide, hors ligne et
-extensible avec de simples fichiers TOML.
+<h1 align="center">RustNorris</h1>
+
+<p align="center">
+  <strong>Chuck Norris doesn't need a compiler. You do.</strong><br>
+  <em>Memory safe. Thread safe. Norris safe.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/gotoo77/rustnorris/actions/workflows/ci.yml"><img src="https://github.com/gotoo77/rustnorris/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="Licence MIT"></a>
+</p>
+
+RustNorris est un générateur procédural de blagues Chuck Norris écrit en Rust :
+rapide, hors ligne et extensible avec de simples fichiers TOML.
+
+- cinq thèmes intégrés : `anime`, `dev`, `games`, `movies` et `music` ;
+- génération reproductible avec une seed ;
+- plusieurs blagues en une commande ;
+- thèmes personnalisés sans recompilation ;
+- deux binaires équivalents : `rustnorris` et `cnj`.
+
+> [!IMPORTANT]
+> RustNorris est un projet humoristique indépendant. Il n'est pas affilié à
+> Chuck Norris et n'est pas officiellement approuvé par lui.
 
 ## Installation
 
+Une toolchain Rust stable et Cargo sont nécessaires.
+
+### Depuis GitHub
+
 ```bash
-cargo install --path .
+cargo install --git https://github.com/gotoo77/rustnorris
 ```
 
 Cette commande installe le binaire principal `rustnorris` et son alias `cnj`.
+
+### Depuis une copie locale
+
+```bash
+git clone https://github.com/gotoo77/rustnorris.git
+cd rustnorris
+cargo install --path .
+```
 
 ## Utilisation
 
@@ -73,3 +109,9 @@ cargo fmt --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test --all-features
 ```
+
+La CI GitHub exécute ces trois contrôles à chaque push et pull request.
+
+## Licence
+
+RustNorris est distribué sous licence [MIT](LICENSE).
