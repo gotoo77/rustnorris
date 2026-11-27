@@ -7,8 +7,17 @@ use std::{
 
 static NEXT_DIRECTORY: AtomicUsize = AtomicUsize::new(0);
 
+fn command(binary: &str, directory: &TestDirectory) -> Command {
+    let mut command = Command::new(binary);
+    command
+        .env_remove("RUSTNORRIS_THEMES_DIR")
+        .current_dir(&directory.0);
+    command
+}
+
 fn run(binary: &str, args: &[&str]) -> Output {
-    Command::new(binary)
+    let directory = TestDirectory::new();
+    command(binary, &directory)
         .args(args)
         .output()
         .expect("binary should run")
@@ -114,6 +123,48 @@ fn lists_themes_without_decoration() {
 }
 
 #[test]
+fn cli_tests_ignore_inherited_theme_sources() {
+    let directory = TestDirectory::new();
+    let themes = directory.0.join("themes");
+    fs::create_dir(&themes).expect("themes directory should be created");
+    fs::write(
+        themes.join("copains.toml"),
+        r#"
+name = "copains"
+[[recipes]]
+template = "Chuck Norris retrouve ses copains."
+"#,
+    )
+    .expect("fixture should be written");
+
+    // Re-run the other CLI tests in a polluted parent process, without changing
+    // the environment or working directory shared by parallel tests.
+    for configured_directory in [true, false] {
+        let mut command = Command::new(std::env::current_exe().expect("test binary should exist"));
+        command
+            .args([
+                "--skip",
+                "cli_tests_ignore_inherited_theme_sources",
+                "--nocapture",
+            ])
+            .current_dir(&directory.0);
+        if configured_directory {
+            command.env("RUSTNORRIS_THEMES_DIR", &themes);
+        } else {
+            command.env_remove("RUSTNORRIS_THEMES_DIR");
+        }
+        let output = command.output().expect("CLI tests should run");
+
+        assert!(
+            output.status.success(),
+            "configured_directory={configured_directory}:\n{}\n{}",
+            stdout(&output),
+            stderr(&output)
+        );
+    }
+}
+
+#[test]
 fn every_builtin_theme_is_available_positionally() {
     for theme in ["anime", "dev", "games", "movies", "music"] {
         let output = rustnorris(&["--seed", "17", theme]);
@@ -205,7 +256,7 @@ template = "Chuck Norris débogue même les caractères accentués."
     )
     .expect("fixture should be written");
 
-    let output = Command::new(env!("CARGO_BIN_EXE_rustnorris"))
+    let output = command(env!("CARGO_BIN_EXE_rustnorris"), &directory)
         .args(["accent"])
         .env("RUSTNORRIS_THEMES_DIR", &directory.0)
         .output()
@@ -223,7 +274,7 @@ fn reports_malformed_configured_theme() {
     let directory = TestDirectory::new();
     fs::write(directory.0.join("broken.toml"), "not valid = [").expect("fixture should be written");
 
-    let output = Command::new(env!("CARGO_BIN_EXE_rustnorris"))
+    let output = command(env!("CARGO_BIN_EXE_rustnorris"), &directory)
         .env("RUSTNORRIS_THEMES_DIR", &directory.0)
         .output()
         .expect("binary should run");
